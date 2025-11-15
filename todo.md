@@ -1,0 +1,4 @@
+- [x] tasks done
+- [x] showing finshed tasks
+- [x] editing tasks
+- [ ] responsive design
