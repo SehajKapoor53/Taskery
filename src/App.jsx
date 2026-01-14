@@ -1,16 +1,39 @@
 import './App.css'
 import Navbar from './components/Navbar'
 import Todo from './components/Todo'
-import { useState } from 'react'
+import { useState, useEffect} from 'react'
+const STORAGE_KEY = "taskery-data";
+
+const loadFromStorage = () => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+};
+
 
 function App() {
+  const saved = loadFromStorage();
+  
   const [todoName, setTodoName] = useState('')
-  const [todos, setTodos] = useState([])
-  const [finished, setFinished] = useState([])
-  const [nextId, setNextId] = useState(0)
+  const [todos, setTodos] = useState(() => saved?.todos || []);
+  const [finished, setFinished] = useState(() => saved?.finished || []);
+  const [nextId, setNextId] = useState(() => saved?.nextId || 0);
   const [showFinished, setShowFinished] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
   const [editDoneStatus, setEditDoneStatus] = useState(null)
+
+  useEffect(() => {
+  const data = {
+    todos,
+    finished,
+    nextId,
+  };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}, [todos, finished, nextId]);
 
 
   const handleInput = (e) => {
